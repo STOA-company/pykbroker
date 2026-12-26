@@ -39,7 +39,7 @@ Legacy `experimental.kiwoom.get_balance` is blocked before transport because it 
 
 The existing `examples/kiwoom_mock_roundtrip.py` is dry-run by default. With `--execute` and missing/blank mock keys it prints “키 없음”, returns `missing_keys` and exits 0 without constructing a client. That status means skipped, not successful. The mocked order/query/cancel round trip is tested; no broker API was called. The actual mock round trip and independent review remain pending mock-key issuance.
 
-See [KR order change pack](../status/2026-10-08-pack-kiwoom-kr-live.md) and [official provenance](../../tests/fixtures/kiwoom/official/SOURCE.md).
+See [KR order change pack](../status/2026-10-08-pack-kiwoom-kr-live.md) and [official provenance](https://github.com/STOA-company/pykbroker/blob/main/tests/fixtures/kiwoom/official/SOURCE.md).
 
 ## NH (2026-10-01)
 
@@ -71,6 +71,6 @@ For domestic SSQM2952 holdings, the official XLSX names quantity fields but prov
 
 Domestic order prices are whole-won strings; US order/cancel prices use P4 (at most four fractional places), String(15). US cancellation serializes the existing ledger's `frgn_ordr_prc_p6` only when removing insignificant zeros represents it exactly as P4, and requires the entire unfilled remainder. Excess precision is rejected without rounding. Every order/cancel input is checked against official string lengths immediately before transport; values are never truncated. Domestic cancel `crct_clsf=1 + quantity` follows the successful official JSON, conflicting with the XLSX description of partial correction; value 2 is not inferred. Cancellation acknowledgement is not evidence of completion.
 
-The official US order-date description has no timezone, so the New York default and explicit `order_date` remain. Fractional holdings remain unsupported under the shared whole-share contract. Official samples are pinned with [sources and hashes](../../tests/fixtures/kb/official/SOURCE.md); customer/account/order/credential identities are fake. **Broker server calls: zero. No mock API — the first live call is one real-account read after review and CEO approval**, followed only by separately approved one-share limit-order/cancel reconciliation. Domestic quantity semantics, native US holdings, continuation, Korea/New York date boundaries, fractional-price input acceptance and cancellation of the full domestic remainder remain unverified with a real account.
+The official US order-date description has no timezone, so the New York default and explicit `order_date` remain. Fractional holdings remain unsupported under the shared whole-share contract. Official samples are pinned with [sources and hashes](https://github.com/STOA-company/pykbroker/blob/main/tests/fixtures/kb/official/SOURCE.md); customer/account/order/credential identities are fake. **Broker server calls: zero. No mock API — the first live call is one real-account read after review and CEO approval**, followed only by separately approved one-share limit-order/cancel reconciliation. Domestic quantity semantics, native US holdings, continuation, Korea/New York date boundaries, fractional-price input acceptance and cancellation of the full domestic remainder remain unverified with a real account.
 
 Evidence: [KB official sample correction pack](../status/2026-10-08-pack-kb-official.md).

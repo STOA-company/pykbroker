@@ -39,7 +39,7 @@ TODO: 키움 US 지정가는 기준판에 이미 있으며 이번 국내 변경�
 
 기존 `examples/kiwoom_mock_roundtrip.py`의 기본은 dry-run입니다. `--execute`여도 모의 키가 없거나 공백이면 ‘키 없음’, `missing_keys`, 종료코드 0으로 끝나며 클라이언트 생성도 없습니다. 이는 실행 생략이지 왕복 성공이 아닙니다. 주문·조회·취소 왕복은 가짜 응답으로 시험했습니다. 증권사 실제 호출은 하지 않았습니다. 모의 키 발급 뒤 실제 모의 왕복과 독립 검수가 필요합니다.
 
-근거: [국내 주문 변경 팩](status/2026-10-08-pack-kiwoom-kr-live.md), [공식 예시 출처](../tests/fixtures/kiwoom/official/SOURCE.md).
+근거: [국내 주문 변경 팩](status/2026-10-08-pack-kiwoom-kr-live.md), [공식 예시 출처](https://github.com/STOA-company/pykbroker/blob/main/tests/fixtures/kiwoom/official/SOURCE.md).
 
 ## LS (2026-10-08)
 
@@ -53,7 +53,7 @@ TODO: 키움 US 지정가는 기준판에 이미 있으며 이번 국내 변경�
 
 미국 지정가는 NYSE·NASDAQ과 USD를 명시합니다. COSAT00301 요청에는 날짜 필드가 없고 COSAQ00102 `OrdDt`만 8자리 주문일자를 요구합니다. 공식에 거래일·시간대 선택 규칙이 없어 주문 전의 명시적 증권사 기준 `order_date` 잠금을 유지합니다. `fill_price`는 계속 `None`이며 실시간·정정·예약·통합증거금은 확장하지 않습니다. 모든 응답 fixture는 합성이고 증권사 호출은 0건입니다.
 
-근거: [공식 가이드 고정본 출처](../tests/fixtures/ls/official/SOURCE.md), [LS 현황 팩](status/2026-10-08-pack-ls-official.md).
+근거: [공식 가이드 고정본 출처](https://github.com/STOA-company/pykbroker/blob/main/tests/fixtures/ls/official/SOURCE.md), [LS 현황 팩](status/2026-10-08-pack-ls-official.md).
 
 ## NH (2026-10-08)
 
@@ -69,7 +69,7 @@ TODO: 키움 US 지정가는 기준판에 이미 있으며 이번 국내 변경�
 
 계좌 모드 `virtual`은 읽기 전용이며 생성 때 검사한 주문 호스트로 잠금과 주문 표시를 판정합니다. 읽기는 알려진 정상 코드와 필수 데이터 블록으로 판정하고 완료 실패 문구를 거부합니다. `13578` 응답의 블록 없는 보유·일별 주문 내역은 빈 목록이며 매도가능 수량은 0입니다. 현금 조회는 요약 블록이 필요합니다. 모르는 코드는 완료 문구가 있어도 거부합니다. 손상된 공유 토큰 만료는 무시하고 새 토큰으로 덮으며 더 최신인 공유 토큰은 보존·재사용합니다. HTTP 리다이렉트는 따라가지 않습니다. 주문 응답 `mkt:`와 원장 `itg:`의 연결은 아직 없어 주문 직후 상태는 모름입니다.
 
-근거: [NH PLUG 명세 대조 팩](status/2026-10-08-pack-nh-plug.md), [공식 스키마 출처·수신 시각·SHA256](../tests/fixtures/nh/official/SOURCE.md), [공식 시세 필드 발췌](contracts/nh-current-price-fields.json). 실제 증권사 호출은 수행하지 않았습니다.
+근거: [NH PLUG 명세 대조 팩](status/2026-10-08-pack-nh-plug.md), [공식 스키마 출처·수신 시각·SHA256](https://github.com/STOA-company/pykbroker/blob/main/tests/fixtures/nh/official/SOURCE.md), [공식 시세 필드 발췌](contracts/nh-current-price-fields.json). 실제 증권사 호출은 수행하지 않았습니다.
 
 ## KB (2026-10-08)
 
@@ -79,7 +79,7 @@ TODO: 키움 US 지정가는 기준판에 이미 있으며 이번 국내 변경�
 
 국내 주문 가격은 원 단위 정수 문자열, 미국 주문·취소 가격은 P4(최대 소수 4자리)·String(15)입니다. 미국 취소는 기존 원장 `frgn_ordr_prc_p6`의 값에서 불필요한 0을 제거해 P4로 정확히 표현할 때만 보내며 전체 미체결 잔량과 일치해야 합니다. 소수 5자리 이상인 값은 반올림하지 않고 거절합니다. 모든 주문·취소 요청 칸은 공식 문자열 길이를 전송 직전에 검사합니다. 넘는 값은 잘라 보내지 않습니다. 국내 취소 `crct_clsf=1 + 수량`은 공식 성공 JSON 근거이며 XLSX의 «일부정정» 설명과 충돌합니다. 값 2의 의미는 추정하지 않습니다. 취소 접수는 취소 완료 증거가 아닙니다.
 
-미국 주문일의 시간대는 공식 설명이 없어 뉴욕 날짜 기본값과 명시적 `order_date`를 유지합니다. 소수점 보유는 공통 정수 수량 계약으로 거부합니다. 공식 표본은 [출처·해시](../tests/fixtures/kb/official/SOURCE.md)에 고정했고 고객·계좌·주문·키 식별값은 가짜입니다. **증권사 호출 0건. 모의 없음 — 첫 실호출은 리뷰·대표 승인 뒤 실계좌 조회 한 번**, 그 뒤 별도 승인된 1주 지정가·취소 대사입니다. 미국 보유 원본·연속 조회·한국/뉴욕 날짜 경계·소수 가격 입력 수락·국내 전체 잔량 취소는 실계좌 검증 전 미확인입니다.
+미국 주문일의 시간대는 공식 설명이 없어 뉴욕 날짜 기본값과 명시적 `order_date`를 유지합니다. 소수점 보유는 공통 정수 수량 계약으로 거부합니다. 공식 표본은 [출처·해시](https://github.com/STOA-company/pykbroker/blob/main/tests/fixtures/kb/official/SOURCE.md)에 고정했고 고객·계좌·주문·키 식별값은 가짜입니다. **증권사 호출 0건. 모의 없음 — 첫 실호출은 리뷰·대표 승인 뒤 실계좌 조회 한 번**, 그 뒤 별도 승인된 1주 지정가·취소 대사입니다. 미국 보유 원본·연속 조회·한국/뉴욕 날짜 경계·소수 가격 입력 수락·국내 전체 잔량 취소는 실계좌 검증 전 미확인입니다.
 
 근거: [KB 공식 표본 수정 팩](status/2026-10-08-pack-kb-official.md).
 
